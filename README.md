@@ -1,0 +1,67 @@
+# Zeroxide Framework
+
+The `zeroxide` crate turns a [Laravel Rust](https://laravel.com/rust) application into a console application. It's the framework behind the [Zeroxide](https://github.com/ryangjchandler/laravel-zeroxide) template, which is where to start a new application.
+
+## What it does
+
+- Running the binary without a command lists the commands, instead of starting Laravel Rust's HTTP server.
+- `--version` prints your application's name and version, instead of Laravel Rust's.
+- A `file` cache store keeps values and locks as files, so they last between runs and the scheduler's `without_overlapping` works across separate `schedule:run` processes without a database or Redis.
+- The `file` store is the default when `CACHE_STORE` isn't set, instead of `memory`.
+
+## Usage
+
+```toml
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false }
+zeroxide = { git = "https://github.com/ryangjchandler/laravel-zeroxide-framework" }
+```
+
+```rust
+// src/main.rs
+use std::process::ExitCode;
+
+fn main() -> ExitCode {
+    zeroxide::run!(app::configure())
+}
+```
+
+```rust
+// src/app.rs
+use laravel::foundation::ApplicationBuilder;
+
+pub fn configure() -> ApplicationBuilder {
+    zeroxide::configure!()
+}
+```
+
+`configure!` returns Laravel Rust's `ApplicationBuilder` with `ZeroxideServiceProvider` registered, so chain any `with_*` method on it. Your own callbacks run after the provider and can replace its defaults. Both macros read your package's name and version from your `Cargo.toml`.
+
+## The file cache store
+
+Each operation holds an operating-system file lock on the store's directory, so `add`, increments, compare-and-swap, and locks stay atomic across processes on one machine. It doesn't coordinate several machines, and network file systems may not honor its locks.
+
+| Build | Directory |
+| --- | --- |
+| Debug | `storage/framework/cache` under the application's base path |
+| Release on Linux | `$XDG_CACHE_HOME/<name>`, or `~/.cache/<name>` |
+| Release on macOS | `~/Library/Caches/<name>` |
+| Release on Windows | `%LOCALAPPDATA%\<name>` |
+
+`<name>` is the package name. Without a user cache directory, release builds fall back to `storage/framework/cache`. To use another directory, replace the store in your application's `with_config`:
+
+```rust
+use laravel::config::cache::StoreConfig;
+
+zeroxide::configure!().with_config(|config, _| {
+    config.cache.add_store("file", StoreConfig::custom("file").settings(std::path::PathBuf::from("/var/cache/acme")));
+})
+```
+
+## Versions
+
+`zeroxide` 0.1 works with `laravel-rust` 0.3.
+
+## License
+
+MIT.
