@@ -1,5 +1,6 @@
 use laravel::Application;
 use laravel::config::Env;
+use laravel::config::cache::StoreConfig;
 use laravel::testing::MakesConsoleRequests as _;
 
 fn app(env: &[(&str, &str)]) -> Application {
@@ -43,4 +44,38 @@ async fn the_application_can_replace_the_defaults() {
     .create();
 
     assert_eq!(app.config().cache.default, "memory");
+}
+
+#[tokio::test]
+async fn about_describes_the_application() {
+    app(&[("APP_ENV", "staging"), ("CACHE_STORE", "memory")])
+        .command("about")
+        .await
+        .assert_successful()
+        .assert_output_contains("acme 1.2.0")
+        .assert_output_contains(laravel::VERSION)
+        .assert_output_contains("staging")
+        .assert_output_contains("memory");
+}
+
+#[tokio::test]
+async fn about_shows_where_the_application_moved_the_file_cache() {
+    let path = std::env::temp_dir().join("zeroxide-moved-cache");
+    let moved = path.clone();
+
+    zeroxide::configure(zeroxide::Package {
+        name: "acme",
+        version: "1.2.0",
+    })
+    .replace_env(Env::default())
+    .with_config(move |config, _| {
+        config
+            .cache
+            .add_store("file", StoreConfig::custom("file").settings(moved));
+    })
+    .create()
+    .command("about")
+    .await
+    .assert_successful()
+    .assert_output_contains(&path.display().to_string());
 }

@@ -7,7 +7,7 @@ use laravel::foundation::ServiceProvider;
 
 use crate::Package;
 use crate::cache::{FileStore, user_cache_directory};
-use crate::commands::ListCommands;
+use crate::commands::{About, ListCommands};
 
 /// Sets up a Laravel Rust application to run as a console application.
 ///
@@ -16,6 +16,7 @@ use crate::commands::ListCommands;
 ///   `storage/framework/cache`; release builds keep them in the user's cache directory, under
 ///   the package name.
 /// - When `CACHE_STORE` isn't set, the default cache store is `file` rather than `memory`.
+/// - The `about` command shows the application's version, environment, and cache settings.
 pub struct ZeroxideServiceProvider {
     package: crate::Package,
 }
@@ -45,7 +46,8 @@ impl ServiceProvider for ZeroxideServiceProvider {
     }
 
     fn register(&self, app: &mut Registrar) {
-        app.commands().add::<ListCommands>();
+        app.instance(self.package);
+        app.commands().add::<ListCommands>().add::<About>();
         app.cache().extend("file", async |_, definition| {
             Ok(FileStore::new(definition.settings::<PathBuf>()?.clone()))
         });

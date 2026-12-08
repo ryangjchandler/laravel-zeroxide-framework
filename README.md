@@ -8,6 +8,7 @@ The `zeroxide` crate turns a [Laravel Rust](https://laravel.com/rust) applicatio
 - `--version` prints your application's name and version, instead of Laravel Rust's.
 - A `file` cache store keeps values and locks as files, so they last between runs and the scheduler's `without_overlapping` works across separate `schedule:run` processes without a database or Redis.
 - The `file` store is the default when `CACHE_STORE` isn't set, instead of `memory`.
+- An `about` command shows the application's name and version, the Laravel Rust version, the environment, and where the cache lives.
 
 ## Usage
 
