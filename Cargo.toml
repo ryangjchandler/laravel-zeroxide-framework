@@ -8,6 +8,7 @@ license = "MIT"
 repository = "https://github.com/ryangjchandler/laravel-zeroxide-framework"
 keywords = ["laravel", "cli", "console", "framework"]
 categories = ["command-line-interface"]
+exclude = ["/.github"]
 
 [dependencies]
 # Inertia and MiniJinja are for web pages, so they're left out...

@@ -58,6 +58,10 @@ zeroxide::configure!().with_config(|config, _| {
 })
 ```
 
+## Releasing
+
+Bump `version` in `Cargo.toml`, commit, then push a matching tag such as `v0.1.1`. The publish workflow checks that the tag matches the version and publishes the crate with crates.io's [trusted publishing](https://crates.io/docs/trusted-publishing), so it needs no API token. It runs in a GitHub environment named `release`, where you can add protection rules such as required reviewers.
+
 ## Versions
 
 `zeroxide` 0.1 works with `laravel-rust` 0.3.
