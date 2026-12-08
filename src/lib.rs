@@ -18,6 +18,7 @@
 mod cache;
 mod commands;
 mod provider;
+mod rename;
 
 use std::ffi::OsString;
 use std::process::ExitCode;

@@ -8,6 +8,7 @@ The `zeroxide` crate turns a [Laravel Rust](https://laravel.com/rust) applicatio
 - `--version` prints your application's name and version, instead of Laravel Rust's.
 - A `file` cache store keeps values and locks as files, so they last between runs and the scheduler's `without_overlapping` works across separate `schedule:run` processes without a database or Redis.
 - The `file` store is the default when `CACHE_STORE` isn't set, instead of `memory`.
+- `app:rename` renames a new application's package, binary, `APP_NAME`, and docs. It's offered in debug builds while the package still has the template's name, `application`, so it disappears once it has run.
 - An `about` command shows the application's name and version, the Laravel Rust version, the environment, and where the cache lives.
 
 ## Usage
@@ -61,7 +62,7 @@ zeroxide::configure!().with_config(|config, _| {
 
 ## Releasing
 
-Bump `version` in `Cargo.toml`, commit, then push a matching tag such as `v0.3.1`. The publish workflow checks that the tag matches the version, and that the version follows the `laravel-rust` requirement as [Versions](#versions) describes, then publishes the crate with crates.io's [trusted publishing](https://crates.io/docs/trusted-publishing), so it needs no API token. It runs in a GitHub environment named `release`, where you can add protection rules such as required reviewers.
+Bump `version` in `Cargo.toml`, commit, then push a matching tag such as `v0.3.1`. The publish workflow checks that the tag matches the version, and that the version follows the `laravel-rust` requirement as [Versions](#versions) describes, then publishes the crate with crates.io's [trusted publishing](https://crates.io/docs/trusted-publishing), so it needs no API token. After publishing, it creates a GitHub release for the tag with generated notes. It runs in a GitHub environment named `release`, where you can add protection rules such as required reviewers.
 
 ## Versions
 

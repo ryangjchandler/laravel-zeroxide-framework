@@ -79,3 +79,16 @@ async fn about_shows_where_the_application_moved_the_file_cache() {
     .assert_successful()
     .assert_output_contains(&path.display().to_string());
 }
+
+#[tokio::test]
+async fn app_rename_is_offered_only_before_the_application_is_renamed() {
+    let new = zeroxide::configure(zeroxide::Package {
+        name: "application",
+        version: "0.1.0",
+    })
+    .replace_env(Env::default())
+    .create();
+    new.command("list").await.assert_output_contains("app:rename");
+
+    app(&[]).command("list").await.assert_output_missing("app:rename");
+}

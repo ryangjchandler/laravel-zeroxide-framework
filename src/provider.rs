@@ -8,6 +8,7 @@ use laravel::foundation::ServiceProvider;
 use crate::Package;
 use crate::cache::{FileStore, user_cache_directory};
 use crate::commands::{About, ListCommands};
+use crate::rename::{Rename, TEMPLATE_NAME};
 
 /// Sets up a Laravel Rust application to run as a console application.
 ///
@@ -16,6 +17,7 @@ use crate::commands::{About, ListCommands};
 ///   `storage/framework/cache`; release builds keep them in the user's cache directory, under
 ///   the package name.
 /// - When `CACHE_STORE` isn't set, the default cache store is `file` rather than `memory`.
+/// - `app:rename` renames a new application, while it still has the template's name.
 /// - The `about` command shows the application's version, environment, and cache settings.
 pub struct ZeroxideServiceProvider {
     package: crate::Package,
@@ -48,6 +50,11 @@ impl ServiceProvider for ZeroxideServiceProvider {
     fn register(&self, app: &mut Registrar) {
         app.instance(self.package);
         app.commands().add::<ListCommands>().add::<About>();
+
+        // A new application keeps the template's name until it runs `app:rename` once...
+        if cfg!(debug_assertions) && self.package.name == TEMPLATE_NAME {
+            app.commands().add::<Rename>();
+        }
         app.cache().extend("file", async |_, definition| {
             Ok(FileStore::new(definition.settings::<PathBuf>()?.clone()))
         });
