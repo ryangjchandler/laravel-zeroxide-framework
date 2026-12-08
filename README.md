@@ -14,7 +14,7 @@ The `zeroxide` crate turns a [Laravel Rust](https://laravel.com/rust) applicatio
 ```toml
 [dependencies]
 laravel-rust = { version = "0.3", default-features = false }
-zeroxide = { git = "https://github.com/ryangjchandler/laravel-zeroxide-framework" }
+zeroxide = "0.3"
 ```
 
 ```rust
