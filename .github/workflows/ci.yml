@@ -8,14 +8,17 @@ on:
 permissions:
     contents: read
 
+# A newer push supersedes an older run, so a job stuck waiting for a runner, such as macOS,
+# never holds up the next commit's checks...
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    cancel-in-progress: true
 
 jobs:
     rust:
         name: Rust (${{ matrix.os }})
         runs-on: ${{ matrix.os }}
+        timeout-minutes: 30
         strategy:
             fail-fast: false
             matrix:
