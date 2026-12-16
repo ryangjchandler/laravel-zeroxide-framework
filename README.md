@@ -15,8 +15,8 @@ The `zeroxide` crate turns a [Laravel Rust](https://laravel.com/rust) applicatio
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false }
-zeroxide = "0.3"
+laravel-rust = { version = "0.4", default-features = false }
+zeroxide = "0.4"
 ```
 
 ```rust
@@ -62,11 +62,11 @@ zeroxide::configure!().with_config(|config, _| {
 
 ## Releasing
 
-Bump `version` in `Cargo.toml`, commit, then push a matching tag such as `v0.3.1`. The publish workflow checks that the tag matches the version, and that the version follows the `laravel-rust` requirement as [Versions](#versions) describes, then publishes the crate with crates.io's [trusted publishing](https://crates.io/docs/trusted-publishing), so it needs no API token. After publishing, it creates a GitHub release for the tag with generated notes. It runs in a GitHub environment named `release`, where you can add protection rules such as required reviewers.
+Bump `version` in `Cargo.toml`, commit, then push a matching tag such as `v0.4.1`. The publish workflow checks that the tag matches the version, and that the version follows the `laravel-rust` requirement as [Versions](#versions) describes, then publishes the crate with crates.io's [trusted publishing](https://crates.io/docs/trusted-publishing), so it needs no API token. After publishing, it creates a GitHub release for the tag with generated notes. It runs in a GitHub environment named `release`, where you can add protection rules such as required reviewers.
 
 ## Versions
 
-`zeroxide`'s minor version follows Laravel Rust's: `zeroxide` 0.3.x works with `laravel-rust` 0.3.x, and `zeroxide` 0.4.0 will follow `laravel-rust` 0.4. Patch releases are independent, so `zeroxide` 0.3.2 doesn't need `laravel-rust` 0.3.2. To upgrade an application, change both crates to the same minor version.
+`zeroxide`'s minor version follows Laravel Rust's: `zeroxide` 0.4.x works with `laravel-rust` 0.4.x, and `zeroxide` 0.5.0 will follow `laravel-rust` 0.5. Patch releases are independent, so `zeroxide` 0.4.2 doesn't need `laravel-rust` 0.4.2. To upgrade an application, change both crates to the same minor version.
 
 ## License
 
